@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6c5ce7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="graph පොත">
 <title>graph පොත</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app-icon-192.png">
 <link rel="stylesheet" href="css/book.css">
 <style>
 :root {
@@ -110,13 +115,41 @@ button { touch-action: manipulation; }
   font-size: .9rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 15px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--purple), #9581f3);
+  box-shadow: 0 5px 0 var(--purple-dark), 0 9px 18px rgba(108, 92, 231, .20);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.install-button[hidden] { display: none; }
+.install-button:hover { transform: translateY(-2px); }
+.install-button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--purple-dark); }
+.install-button svg { width: 21px; height: 21px; }
+
 .sound-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  margin-left: auto;
   padding: 10px 14px;
   border: 0;
   border-radius: 15px;
@@ -336,7 +369,7 @@ button { touch-action: manipulation; }
 .control-button:hover:not(:disabled) { transform: translateY(-2px); }
 .control-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(41, 52, 90, .35); }
 .control-button:disabled { opacity: .42; cursor: not-allowed; box-shadow: 0 3px 0 rgba(41, 52, 90, .25); }
-.control-button:focus-visible, .sound-button:focus-visible, .mobile-zoom:focus-visible, .zoom-close:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
+.control-button:focus-visible, .sound-button:focus-visible, .install-button:focus-visible, .mobile-zoom:focus-visible, .zoom-close:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
 
 .reading-status {
   display: flex;
@@ -376,6 +409,32 @@ button { touch-action: manipulation; }
 }
 
 .zoom-dialog::backdrop { background: rgba(32, 27, 65, .66); backdrop-filter: blur(5px); }
+
+.install-dialog {
+  width: min(430px, 92vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(31, 25, 71, .34);
+}
+
+.install-dialog::backdrop { background: rgba(32, 27, 65, .66); backdrop-filter: blur(5px); }
+.install-dialog h2 { margin: 0 0 10px; color: var(--purple-dark); font-size: 24px; }
+.install-dialog p, .install-dialog li { font-size: 16px; line-height: 1.75; }
+.install-dialog ol { padding-left: 22px; }
+.install-dialog .install-close {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--purple), #9581f3);
+  font-weight: 800;
+  cursor: pointer;
+}
 
 .zoom-head {
   display: flex;
@@ -445,7 +504,10 @@ button { touch-action: manipulation; }
   .header-copy h1 { font-size: 1.16rem; }
   .header-copy p:last-child { display: none; }
 
-  .sound-button {
+  .header-actions { gap: 8px; }
+
+  .sound-button,
+  .install-button {
     flex: 0 0 46px;
     width: 46px;
     min-height: 46px;
@@ -453,7 +515,8 @@ button { touch-action: manipulation; }
     border-radius: 14px;
   }
 
-  .sound-button span { display: none; }
+  .sound-button span,
+  .install-button span { display: none; }
   .desktop-book, .book-viewport { display: none; }
 
   .mobile-reader {
@@ -582,14 +645,22 @@ button { touch-action: manipulation; }
       <h1>graph පොත</h1>
       <p>ක්ලික් කරා, graph බලා, ඉගෙන ගමු.</p>
     </div>
-    <button class="sound-button" id="soundToggle" type="button" aria-pressed="true" aria-label="සද්ද නිහඬ කරන්න" title="සද්ද ක්‍රියාවෙ නැතිව කරන්න">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 9V15H8L13 19V5L8 9H4Z" fill="currentColor"/>
-        <path d="M16 8C18 10 18 14 16 16M18.5 5.5C22 9 22 15 18.5 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path class="sound-slash" d="M3 3L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      <span id="soundLabel">සද්ද ක්‍රියාවෙ</span>
-    </button>
+    <div class="header-actions">
+      <button class="install-button" id="installButton" type="button" aria-label="graph පොත install කරන්න" title="graph පොත install කරන්න" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M5 20H19" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Install කරන්න</span>
+      </button>
+      <button class="sound-button" id="soundToggle" type="button" aria-pressed="true" aria-label="සද්ද නිහඬ කරන්න" title="සද්ද ක්‍රියාවෙ නැතිව කරන්න">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9V15H8L13 19V5L8 9H4Z" fill="currentColor"/>
+          <path d="M16 8C18 10 18 14 16 16M18.5 5.5C22 9 22 15 18.5 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path class="sound-slash" d="M3 3L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span id="soundLabel">සද්ද ක්‍රියාවෙ</span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -688,6 +759,17 @@ button { touch-action: manipulation; }
     <button class="zoom-close" id="zoomClose" type="button">වසන්න</button>
   </div>
   <iframe id="zoomFrame" title="විශාල කළ පාඩම් පිටුව"></iframe>
+</dialog>
+
+<dialog class="install-dialog" id="installHelp" aria-labelledby="installHelpTitle">
+  <h2 id="installHelpTitle">graph පොත Install කරන්න</h2>
+  <p>Phone එකේ home screen එකට එකතු කරගන්න:</p>
+  <ol>
+    <li>Android Chrome: මෙනුව (⋮) → <strong>Install app</strong> හෝ <strong>Add to Home screen</strong>.</li>
+    <li>iPhone / iPad Safari: Share බටනය → <strong>Add to Home Screen</strong>.</li>
+  </ol>
+  <p>Install කළ පසු internet නැතිවත් graph පොත විවෘත කරගත හැක.</p>
+  <button class="install-close" id="installHelpClose" type="button">හරි</button>
 </dialog>
 
 <div class="sound-toast" id="soundToast" role="status" aria-live="polite"></div>
@@ -1154,8 +1236,59 @@ document.getElementById("zoomDialog").addEventListener("close", function() {
   document.getElementById("zoomFrame").removeAttribute("src");
 });
 
+var deferredInstallPrompt = null;
+var installButton = document.getElementById("installButton");
+var installHelp = document.getElementById("installHelp");
+
+function isStandaloneMode() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function updateInstallButton() {
+  installButton.hidden = !/^https?:$/.test(location.protocol) || isStandaloneMode();
+}
+
+window.addEventListener("beforeinstallprompt", function(event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  updateInstallButton();
+});
+
+installButton.addEventListener("click", function() {
+  playSound("tap");
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function(choice) {
+      if (choice.outcome === "accepted") {
+        deferredInstallPrompt = null;
+        installButton.hidden = true;
+      }
+    }).catch(function() {});
+  } else if (installHelp.showModal) {
+    installHelp.showModal();
+  }
+});
+
+document.getElementById("installHelpClose").addEventListener("click", function() { installHelp.close(); });
+installHelp.addEventListener("click", function(event) {
+  if (event.target === this) this.close();
+});
+window.addEventListener("appinstalled", function() {
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+  if (installHelp.open) installHelp.close();
+});
+
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function() {});
+  });
+}
+
+updateInstallButton();
+
 document.addEventListener("keydown", function(event) {
-  if (document.getElementById("zoomDialog").open) return;
+  if (document.getElementById("zoomDialog").open || installHelp.open) return;
   var tag = event.target.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   if (event.key === "ArrowRight") { event.preventDefault(); nxt(); }
