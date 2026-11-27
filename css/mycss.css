@@ -128,6 +128,12 @@ canvas {
   height: auto;
 }
 
+/* Large draggable coordinate planes must keep their original scale. */
+svg[width="1500"],
+svg[height="1500"] {
+  max-width: none;
+}
+
 [onclick] { cursor: pointer; }
 
 @media (pointer: coarse) {

@@ -31,16 +31,16 @@ var a=1;var xxx; var yyy;
 function graph1(){
 btn2.disabled=false;btn1.disabled=true;
 for(k=-6; k<6; k++){
-var cxx=(k*-50)+50;var cyy= a*(k*k)*-(50)+d ;
+var cxx=(k*-50)+50;var cyy=750-c*50-a*(k*k)*50;
 var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
 dot.setAttribute("cx",(cxx+700));
-dot.setAttribute("cy",(cyy+650));
+dot.setAttribute("cy",cyy);
 dot.setAttribute("r",2);
 dot.setAttribute("stroke","black");
 g1.appendChild(dot);
 var dot2=document.createElementNS('http://www.w3.org/2000/svg','circle');
 dot2.setAttribute("cx",(cxx+700));
-dot2.setAttribute("cy",(cyy+650));
+dot2.setAttribute("cy",cyy);
 dot2.setAttribute("r",4);
 dot2.setAttribute("stroke","black");
 dot2.setAttribute("fill","none");
@@ -50,23 +50,26 @@ g1.appendChild(dot2);
 //----------------
 function graph2(){
 
-cval=-2*(bval*bval)+c;
-xxx= (bval*50)+800; yyy =(cval*-50)+650;
-var col='red'
-if(a<0){col='blue'}else{col='red'}
+cval=c;
+xxx=750; yyy=750-c*50;
+var col=a<0?'blue':'red';
 btn2.disabled=true;btn1.disabled=true;
-for(i=-1500;i<1500; i++){b=i+1;
-var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
-lin.setAttribute("x1",(i*-1));
-lin.setAttribute("y1",((i*i*-1)*a)/50);
-lin.setAttribute("x2",(b*-1));
-lin.setAttribute("y2",((b*b*-1)*a)/50);
-lin.setAttribute("stroke",col);
-lin.setAttribute("transform","translate("+xxx+","+yyy+")");
-g2.appendChild(lin);
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
+var curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+var points=[];
+for(i=-300;i<=300;i++){
+var x=i/20;
+points.push((i===-300?'M':'L')+(xxx+x*50).toFixed(2)+','+(yyy-a*x*x*50).toFixed(2));
 }
-
-
+curve.setAttribute('d',points.join(' '));
+curve.setAttribute('fill','none');
+curve.setAttribute('stroke',col);
+curve.setAttribute('stroke-width','3');
+curve.setAttribute('stroke-linecap','round');
+curve.setAttribute('stroke-linejoin','round');
+g2.appendChild(curve);
+graphbox.scrollLeft=xxx-graphbox.clientWidth/2;
+graphbox.scrollTop=yyy-graphbox.clientHeight/2;
 }
 function gr1(){
 btn1.disabled=false;
@@ -87,8 +90,8 @@ tt5.innerHTML=0;
 tt6.innerHTML=1;
 tt7.innerHTML=4;
 ty.innerHTML=9;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 function gr2(){
 btn1.disabled=false;
@@ -109,8 +112,8 @@ tt5.innerHTML=1;
 tt6.innerHTML=2;
 tt7.innerHTML=5;
 ty.innerHTML=10;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 function gr3(){
 btn1.disabled=false;
@@ -131,8 +134,8 @@ tt5.innerHTML=-1;
 tt6.innerHTML=0;
 tt7.innerHTML=3;
 ty.innerHTML=8;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 
 function gr4(){
@@ -154,8 +157,8 @@ tt5.innerHTML=-2;
 tt6.innerHTML=0;
 tt7.innerHTML=6;
 ty.innerHTML=16;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 function gr5(){
 btn1.disabled=false;
@@ -176,8 +179,8 @@ tt5.innerHTML=-4;
 tt6.innerHTML=-3;
 tt7.innerHTML=0;
 ty.innerHTML=5;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 
 function gr6(){
@@ -199,8 +202,8 @@ tt5.innerHTML=0;
 tt6.innerHTML=-1;
 tt7.innerHTML=-4;
 ty.innerHTML=-9;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 function gr7(){
 btn1.disabled=false;
@@ -221,8 +224,8 @@ tt5.innerHTML=1;
 tt6.innerHTML=0;
 tt7.innerHTML=-3;
 ty.innerHTML=-8;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 
 function gr8(){
@@ -244,8 +247,8 @@ tt5.innerHTML=4;
 tt6.innerHTML=3;
 tt7.innerHTML=0;
 ty.innerHTML=-5;
-for(k=-12; k<12; k++){
-g1.removeChild(g1.firstChild)}
+while(g1.firstChild){g1.removeChild(g1.firstChild)}
+while(g2.firstChild){g2.removeChild(g2.firstChild)}
 }
 //------------------
 var n= 3;var aa='';
